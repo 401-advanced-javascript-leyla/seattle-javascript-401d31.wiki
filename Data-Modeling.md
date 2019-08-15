@@ -15,9 +15,10 @@
      Restrictions on the data that can be held
      Rules and derived data that are relevant to the processes of the 
      application(s) the logical data model serves.”
-     “A conceptual data model is a model of the things in the business 
-     and the relationships among them, rather than a model of the data 
-     about those things. So in a conceptual data model, when you see 
-     an entity type called car, then you should think about pieces of 
-     metal with engines, not records in databases. As a result, 
-     conceptual data models usually have few, if any, attributes.”
+   3. “A conceptual data model is a model of the things in the 
+     business and the relationships among them, rather than a model of 
+     the data about those things. So in a conceptual data model, when 
+     you see an entity type called car, then you should think about 
+     pieces of metal with engines, not records in databases. As a 
+     result, conceptual data models usually have few, if any, 
+     attributes.”
