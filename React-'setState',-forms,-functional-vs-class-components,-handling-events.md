@@ -33,6 +33,211 @@ But you can also use the ES6 class syntax to write components.
 `}`
 Both versions are equivalent and will give you the exact same output.
 
-* Differences between functional and class-Components
+* Differences between functional and class-Components:
+Syntax, State, lifecycle hooks,
+
+* If you need a state in your component you will either need to create a class component or you lift the state up to the parent component and pass it down the functional component via props.
+
+* Pros about using functional components:
+1. Functional component are much easier to read and test because they are plain JavaScript functions without state or lifecycle-hooks
+2. You end up with less code
+3. They help you to use best practices. It will get easier to separate container and presentational components because you need to think more about your component’s state if you don’t have access to setState() in your component
+4. The React team mentioned that there may be a performance boost for functional component in future React versions
+
+
+* You should use functional components if you are writing a presentational component which doesn’t have its own state or needs to access a lifecycle hook. Otherwise you can stick to class components or take a look into the library recompose which allows you to write functional components and enhance them with a state or lifecycle hooks with HOCs!
+
+* Using eventhandler to toggle a className in React:
+`class Toggle extends React.Component {`
+  `constructor(props) {`
+    `super(props);`
+    `this.state = {isToggleOn: true};`
+
+    `// This binding is necessary to make `this` work in the callback`
+    `this.handleClick = this.handleClick.bind(this);`
+  `}`
+
+  `handleClick() {`
+    `this.setState(state => ({`
+      `isToggleOn: !state.isToggleOn`
+    `}));`
+  `}`
+
+  `render() {`
+    `return (`
+      `<button onClick={this.handleClick}>`
+        `{this.state.isToggleOn ? 'ON' : 'OFF'}`
+      `</button>`
+    `);`
+  `}`
+`}`
+
+`ReactDOM.render(`
+  `<Toggle />,`
+  `document.getElementById('root')`
+`);`
+
+* You have to be careful about the meaning of _this_ in JSX callbacks. In JavaScript, class methods are not bound by default. If you forget to **bind this**.handleClick and pass it to onClick, this will be undefined when the function is actually called.
+
+### Form:
+
+`class NameForm extends React.Component {`
+  `constructor(props) {`
+    `super(props);`
+    `this.state = {value: ''};`
+
+    `this.handleChange = this.handleChange.bind(this);`
+    `this.handleSubmit = this.handleSubmit.bind(this);`
+  `}`
+
+  `handleChange(event) {`
+    `this.setState({value: event.target.value});`
+  `}`
+
+  `handleSubmit(event) {`
+    `alert('A name was submitted: ' + this.state.value);`
+    `event.preventDefault();`
+  `}`
+
+  `render() {`
+    `return (`
+      `<form onSubmit={this.handleSubmit}>`
+        `<label>`
+          `Name:`
+          `<input type="text" value={this.state.value} onChange={this.handleChange} />`
+        `</label>`
+        `<input type="submit" value="Submit" />`
+      `</form>`
+    `);`
+  `}`
+`}`
+
+### The textarea Tag
+`class EssayForm extends React.Component {`
+  `constructor(props) {`
+    `super(props);`
+    `this.state = {`
+      `value: 'Please write an essay about your favorite DOM element.'`
+    `};`
+
+    `this.handleChange = this.handleChange.bind(this);`
+    `this.handleSubmit = this.handleSubmit.bind(this);`
+  `}`
+
+  `handleChange(event) {`
+    `this.setState({value: event.target.value});`
+  `}`
+
+  `handleSubmit(event) {`
+    `alert('An essay was submitted: ' + this.state.value);`
+    `event.preventDefault();`
+  `}`
+
+  `render() {`
+    `return (`
+      `<form onSubmit={this.handleSubmit}>`
+        `<label>`
+          `Essay:`
+          `<textarea value={this.state.value} onChange={this.handleChange} />`
+        `</label>`
+        `<input type="submit" value="Submit" />`
+      `</form>`
+    `);`
+  `}`
+`}`
+
+### Select tag:
+`class FlavorForm extends React.Component {`
+  `constructor(props) {`
+    `super(props);`
+    `this.state = {value: 'coconut'};`
+
+    `this.handleChange = this.handleChange.bind(this);`
+    `this.handleSubmit = this.handleSubmit.bind(this);`
+  `}`
+
+  `handleChange(event) {`
+    `this.setState({value: event.target.value});`
+  `}`
+
+  `handleSubmit(event) {`
+    `alert('Your favorite flavor is: ' + this.state.value);`
+    `event.preventDefault();`
+  `}`
+
+  `render() {`
+    `return (`
+      `<form onSubmit={this.handleSubmit}>`
+        `<label>`
+          `Pick your favorite flavor:`
+          `<select value={this.state.value} onChange={this.handleChange}>`
+            `<option value="grapefruit">Grapefruit</option>`
+            `<option value="lime">Lime</option>`
+            `<option value="coconut">Coconut</option>`
+            `<option value="mango">Mango</option>`
+          `</select>`
+        `</label>`
+        `<input type="submit" value="Submit" />`
+      `</form>`
+    `);`
+  `}`
+`}`
+
+
+* The file input Tag
+
+`class Reservation extends React.Component {`
+  `constructor(props) {`
+    `super(props);`
+    `this.state = {`
+      `isGoing: true,`
+      `numberOfGuests: 2`
+    `};`
+
+    `this.handleInputChange = this.handleInputChange.bind(this);`
+  `}`
+
+  `handleInputChange(event) {`
+    `const target = event.target;`
+    `const value = target.type === 'checkbox' ? target.checked : target.value;`
+    `const name = target.name;`
+
+    `this.setState({`
+      `[name]: value`
+    `});`
+  `}`
+
+  `render() {`
+    `return (`
+      `<form>`
+        `<label>`
+          `Is going:`
+          `<input`
+            `name="isGoing"`
+            `type="checkbox"`
+            `checked={this.state.isGoing}`
+            `onChange={this.handleInputChange} />`
+        `</label>`
+        `<br />`
+        `<label>`
+          `Number of guests:`
+          `<input`
+            `name="numberOfGuests"`
+            `type="number"`
+            `value={this.state.numberOfGuests}`
+            `onChange={this.handleInputChange} />`
+        `</label>`
+      `</form>`
+    `);`
+  `}`
+`}`
+
+
+
+
+
+
+
+
 
 
